@@ -143,6 +143,46 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;padding:6px 8p
 #world.up #line{transform:none}
 #info.open{transition:opacity .4s .25s}
 }
+.nav-name{white-space:nowrap}
+@media(max-width:700px){
+body{padding:calc(12px) 12px 16px}
+#world h1{top:0}
+#theme,#lang{top:calc(env(safe-area-inset-top,0px) + 12px);height:40px}
+#theme{right:12px}
+#world #opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:52px}
+#opts label{position:relative;min-height:44px;justify-content:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px;line-height:1.15}
+#opts label:first-child{grid-column:1/-1}
+#opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#opts label:has(input:checked){border:2px solid var(--k,var(--ink));font-weight:700}
+#opts label:has(input:focus-visible){outline:2px solid var(--ink)}
+#opts svg{width:28px;flex:none}
+#say{margin-top:14px;font-size:21px;min-height:0}
+#line{display:flex;flex-direction:column;height:auto;margin:8px 0 14px;padding-bottom:36px}
+#line:before{left:16px;width:4px}
+#now{display:none}
+#line:after{left:6px;right:auto;top:auto;bottom:-12px;border:12px solid transparent;border-top:20px solid var(--ink);border-bottom:0}
+.z,.z.n{position:static;transform:none;width:auto;display:flex;align-items:baseline;gap:8px;margin:18px 0 6px;padding-left:44px;font:800 20px Alegreya,serif;color:var(--ink)}
+.z.n{color:var(--now)}
+.z #clock{font-size:14px}
+.d{position:relative;top:auto;left:auto;width:100%;height:auto;min-height:52px;margin:0;padding:0 0 0 8px;display:flex;align-items:center;gap:16px;text-align:left}
+.d:before{flex:none}
+.d:focus-visible{border-radius:12px}
+.d.on:after{left:11px;top:calc(50% - 7px)}
+.d .nm{position:static;transform:none;flex:1;display:flex;align-items:center;gap:.3em;flex-wrap:wrap;min-height:44px;margin:4px 0;padding:6px 44px 6px 12px;font:500 17px/1.2 "Alegreya Sans",sans-serif;white-space:normal;opacity:1;background:var(--card);border-radius:12px}
+.d .nm br{display:none}
+.g{position:absolute;left:auto;right:8px;top:calc(50% - 11px);bottom:auto}
+#info{display:none!important}
+footer{position:static;margin-top:28px;padding-bottom:64px;font-size:14px}
+#tools{left:auto;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+#deep{padding-top:0;padding-left:14px;padding-right:14px}
+#deep nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px}
+#deep nav button{min-height:44px;min-width:64px;border-radius:12px}
+#deep nav button:nth-child(2){flex:1}
+#deep .nav-name{display:none}
+#deep h2{margin-top:12px}
+#deep .lead{font-size:19px}
+#deep .cols button{min-height:44px;border-radius:12px}
+}
 </style>
 </head>
 <body>
@@ -171,7 +211,7 @@ const T=[
 ["Future Perfect Continuous in the Past","Очікувана в минулому тривалість до майбутнього моменту. Вживається рідко.","would have been + V-ing","would not have been + V-ing","Would … have been + V-ing?","He said he would have been writing for an hour by 5.","Він сказав, що до п’ятої вже годину писатиме.","by then + for",[[3,"Future Perfect Continuous","те саме з погляду «зараз»"],[2,"Future Perfect in the Past","результат замість тривалості"]]],
 ["Present Perfect Continuous","Почалося в минулому й досі триває або щойно закінчилось.","have/has been + V-ing","have/has not been + V-ing","Have/Has … been + V-ing?","I have been writing for an hour.","Я пишу вже годину.","for, since, how long, all day",[[2,"Present Perfect","скільки зроблено, а не як довго"],[1,"Present Continuous","лише теперішній момент"]]],
 ["Future Perfect Continuous","Скільки часу дія вже триватиме на певний момент у майбутньому.","will have been + V-ing","will not have been + V-ing","Will … have been + V-ing?","By 5 I will have been writing for an hour.","О п’ятій буде вже година, як я пишу.","by … for …",[[2,"Future Perfect","результат замість тривалості"],[1,"Future Continuous","процес без підрахунку часу"]]]];
-const EN={"зараз": "now", "минуле": "past", "майбутнє": "future", "майбутнє з минулого": "future in the past", "до цього моменту": "up to this point", "Усі позначення": "All markers", "Наведіть на крапку в часі": "Hover over a point in time", "Підказки": "Signal words", "Детальніше": "Details", "Уся лінія": "Whole timeline", "Як будується": "Form", "Ствердження": "Affirmative", "Заперечення": "Negative", "Питання": "Question", "Коли вживаємо": "When to use it", "Приклад і слова-підказки": "Example and signal words", "Типова помилка": "Common mistake", "Не переплутайте": "Don’t confuse", "Автор": "Author", "Ігор Шуляк": "Ihor Shuliak", "Світла": "Light", "Темна": "Dark", "Червоний олівець": "Red pencil", "Карта часів англійської мови": "English Tenses Timeline", "те, що сталося ще раніше": "what happened even earlier", "тло, яке ця подія перериває": "the background this event interrupts", "дієслово, з погляду якого дивимось": "the verb that sets the point of view", "те саме, але з погляду «зараз»": "the same, but seen from now", "не загалом, а саме зараз": "not in general, but right now", "така сама подія в минулому": "the same kind of event in the past", "замінює Future після when та if": "replaces Future after when and if", "що буде вже готове": "what will already be done", "коротка подія, що перериває процес": "a short event that interrupts the process", "скільки процес уже тривав": "how long the process had been going on", "те саме з погляду «зараз»": "the same seen from now", "said, knew, thought": "said, knew, thought", "звичка, а не дія цієї миті": "a habit, not an action of this moment", "відколи це триває": "since when it has been going on", "факт без акценту на процесі": "a fact, with no focus on the process", "скільки це вже триватиме": "how long it will have lasted", "пізніша подія, точка відліку": "the later event, the reference point", "тривалість замість результату": "duration instead of result", "без вимоги встигнути до строку": "no deadline to meet", "якщо названо час: yesterday": "when the time is given: yesterday", "важливий процес, а не результат": "the process matters, not the result", "коли зроблю, без строку «до»": "when I’ll do it, with no deadline", "момент, до якого тривав процес": "the moment the process lasted up to", "результат замість тривалості": "result instead of duration", "скільки зроблено, а не як довго": "how much is done, not how long", "лише теперішній момент": "only the present moment", "процес без підрахунку часу": "a process, without counting the time", "Завершена дія": "Finished action", "Низка подій": "Series of events", "Колишня звичка": "Past habit", "Непряма мова": "Reported speech", "Обіцянка в минулому": "Promise in the past", "Прогноз у минулому": "Prediction in the past", "Звичка": "Habit", "Факт": "Fact", "Розклад": "Timetable", "Миттєве рішення": "Instant decision", "Прогноз": "Prediction", "Обіцянка": "Promise", "Процес у момент": "Process at a moment", "Перерваний процес": "Interrupted process", "Дві паралельні дії": "Two parallel actions", "Очікуваний процес": "Expected process", "План у минулому": "Plan in the past", "Припущення": "Assumption", "Дія зараз": "Action now", "Тимчасова ситуація": "Temporary situation", "Домовленість": "Arrangement", "Очікуваний хід подій": "Expected course of events", "Ввічливе питання": "Polite question", "Раніше за минуле": "Before a past moment", "До строку в минулому": "By a deadline in the past", "Очікуваний результат": "Expected result", "Строк у минулому": "Deadline in the past", "Результат зараз": "Result now", "Життєвий досвід": "Life experience", "Триває досі (стан)": "Still true (state)", "Готово до строку": "Done by a deadline", "Стаж на момент": "Duration by a moment", "Тривалість до моменту": "Duration up to a moment", "Причина в минулому": "Cause in the past", "Очікувана тривалість": "Expected duration", "Триває досі": "Still going on", "Видимий наслідок": "Visible result", "Повторення останнім часом": "Repeated lately", "Тривалість до події": "Duration up to an event", "Причина в майбутньому": "Cause in the future", "Завершена дія в минулому, коли відомо або зрозуміло коли.": "A finished action in the past, when the time is stated or clear.", "Майбутнє, про яке говорили чи думали в минулому.": "The future as it was talked or thought about in the past.", "Факти, звички, розклади. Те, що правда загалом.": "Facts, habits, timetables. Things that are true in general.", "Рішення в момент мовлення, прогноз, обіцянка.": "A decision made while speaking, a prediction, a promise.", "Процес, що тривав у певний момент минулого.": "A process going on at a certain moment in the past.", "Процес, який у минулому очікували в певний майбутній момент.": "A process expected in the past to be going on at a later moment.", "Дія відбувається зараз, тимчасово або вже запланована.": "An action happening now, temporary or already arranged.", "Процес, що триватиме в певний момент майбутнього.": "A process that will be going on at a certain moment in the future.", "Дія завершилася раніше за інший момент у минулому.": "An action completed before another moment in the past.", "Результат, який у минулому очікували до певного майбутнього моменту.": "A result expected in the past by a certain later moment.", "Дія в минулому, результат якої важливий зараз. Коли саме, не кажемо.": "A past action whose result matters now. We don’t say exactly when.", "Дія буде завершена до певного моменту в майбутньому.": "An action that will be completed before a certain moment in the future.", "Процес тривав якийсь час до іншого моменту в минулому.": "A process that lasted for some time up to another moment in the past.", "Очікувана в минулому тривалість до майбутнього моменту. Вживається рідко.": "A duration expected in the past up to a later moment. Rarely used.", "Почалося в минулому й досі триває або щойно закінчилось.": "Began in the past and is still going on or has just stopped.", "Скільки часу дія вже триватиме на певний момент у майбутньому.": "How long an action will have lasted by a certain moment in the future."};
+const EN={"зараз": "now", "минуле": "past", "майбутнє": "future", "майбутнє з минулого": "future in the past", "до цього моменту": "up to this point", "Усі позначення": "All markers", "Наведіть на крапку в часі": "Hover over a point in time", "Торкніться часу": "Tap a tense", "Підказки": "Signal words", "Детальніше": "Details", "Уся лінія": "Whole timeline", "Як будується": "Form", "Ствердження": "Affirmative", "Заперечення": "Negative", "Питання": "Question", "Коли вживаємо": "When to use it", "Приклад і слова-підказки": "Example and signal words", "Типова помилка": "Common mistake", "Не переплутайте": "Don’t confuse", "Автор": "Author", "Ігор Шуляк": "Ihor Shuliak", "Світла": "Light", "Темна": "Dark", "Червоний олівець": "Red pencil", "Карта часів англійської мови": "English Tenses Timeline", "те, що сталося ще раніше": "what happened even earlier", "тло, яке ця подія перериває": "the background this event interrupts", "дієслово, з погляду якого дивимось": "the verb that sets the point of view", "те саме, але з погляду «зараз»": "the same, but seen from now", "не загалом, а саме зараз": "not in general, but right now", "така сама подія в минулому": "the same kind of event in the past", "замінює Future після when та if": "replaces Future after when and if", "що буде вже готове": "what will already be done", "коротка подія, що перериває процес": "a short event that interrupts the process", "скільки процес уже тривав": "how long the process had been going on", "те саме з погляду «зараз»": "the same seen from now", "said, knew, thought": "said, knew, thought", "звичка, а не дія цієї миті": "a habit, not an action of this moment", "відколи це триває": "since when it has been going on", "факт без акценту на процесі": "a fact, with no focus on the process", "скільки це вже триватиме": "how long it will have lasted", "пізніша подія, точка відліку": "the later event, the reference point", "тривалість замість результату": "duration instead of result", "без вимоги встигнути до строку": "no deadline to meet", "якщо названо час: yesterday": "when the time is given: yesterday", "важливий процес, а не результат": "the process matters, not the result", "коли зроблю, без строку «до»": "when I’ll do it, with no deadline", "момент, до якого тривав процес": "the moment the process lasted up to", "результат замість тривалості": "result instead of duration", "скільки зроблено, а не як довго": "how much is done, not how long", "лише теперішній момент": "only the present moment", "процес без підрахунку часу": "a process, without counting the time", "Завершена дія": "Finished action", "Низка подій": "Series of events", "Колишня звичка": "Past habit", "Непряма мова": "Reported speech", "Обіцянка в минулому": "Promise in the past", "Прогноз у минулому": "Prediction in the past", "Звичка": "Habit", "Факт": "Fact", "Розклад": "Timetable", "Миттєве рішення": "Instant decision", "Прогноз": "Prediction", "Обіцянка": "Promise", "Процес у момент": "Process at a moment", "Перерваний процес": "Interrupted process", "Дві паралельні дії": "Two parallel actions", "Очікуваний процес": "Expected process", "План у минулому": "Plan in the past", "Припущення": "Assumption", "Дія зараз": "Action now", "Тимчасова ситуація": "Temporary situation", "Домовленість": "Arrangement", "Очікуваний хід подій": "Expected course of events", "Ввічливе питання": "Polite question", "Раніше за минуле": "Before a past moment", "До строку в минулому": "By a deadline in the past", "Очікуваний результат": "Expected result", "Строк у минулому": "Deadline in the past", "Результат зараз": "Result now", "Життєвий досвід": "Life experience", "Триває досі (стан)": "Still true (state)", "Готово до строку": "Done by a deadline", "Стаж на момент": "Duration by a moment", "Тривалість до моменту": "Duration up to a moment", "Причина в минулому": "Cause in the past", "Очікувана тривалість": "Expected duration", "Триває досі": "Still going on", "Видимий наслідок": "Visible result", "Повторення останнім часом": "Repeated lately", "Тривалість до події": "Duration up to an event", "Причина в майбутньому": "Cause in the future", "Завершена дія в минулому, коли відомо або зрозуміло коли.": "A finished action in the past, when the time is stated or clear.", "Майбутнє, про яке говорили чи думали в минулому.": "The future as it was talked or thought about in the past.", "Факти, звички, розклади. Те, що правда загалом.": "Facts, habits, timetables. Things that are true in general.", "Рішення в момент мовлення, прогноз, обіцянка.": "A decision made while speaking, a prediction, a promise.", "Процес, що тривав у певний момент минулого.": "A process going on at a certain moment in the past.", "Процес, який у минулому очікували в певний майбутній момент.": "A process expected in the past to be going on at a later moment.", "Дія відбувається зараз, тимчасово або вже запланована.": "An action happening now, temporary or already arranged.", "Процес, що триватиме в певний момент майбутнього.": "A process that will be going on at a certain moment in the future.", "Дія завершилася раніше за інший момент у минулому.": "An action completed before another moment in the past.", "Результат, який у минулому очікували до певного майбутнього моменту.": "A result expected in the past by a certain later moment.", "Дія в минулому, результат якої важливий зараз. Коли саме, не кажемо.": "A past action whose result matters now. We don’t say exactly when.", "Дія буде завершена до певного моменту в майбутньому.": "An action that will be completed before a certain moment in the future.", "Процес тривав якийсь час до іншого моменту в минулому.": "A process that lasted for some time up to another moment in the past.", "Очікувана в минулому тривалість до майбутнього моменту. Вживається рідко.": "A duration expected in the past up to a later moment. Rarely used.", "Почалося в минулому й досі триває або щойно закінчилось.": "Began in the past and is still going on or has just stopped.", "Скільки часу дія вже триватиме на певний момент у майбутньому.": "How long an action will have lasted by a certain moment in the future."};
 let lang="uk";
 try{if(localStorage.getItem("tenseLang")=="en")lang="en"}catch(e){}
 const tr=s=>lang=="en"&&EN[s]||s;
@@ -251,7 +291,7 @@ const h=m&&at>=m.index&&at<m.index+m[0].length;
 at+=w.length+1;
 return `<span class="${h?"h":""}" style="--n:${n}">${w}</span>`}).join("")}
 show=i=>{base(i);say.style.setProperty("--k",`var(--${rows[i>>2][2]})`);speak(T[i][5])};
-speak(tr("Наведіть на крапку в часі"));
+speak(tr(prompt_()));
 P.forEach(([i],n)=>btn[i].style.setProperty("--n",n));
 line.insertAdjacentHTML("beforeend",'<i id="flow"></i>');
 const clock=document.createElement("span");
@@ -307,7 +347,7 @@ deep.style.transformOrigin=`${x}px ${y}px`}
 function fill(i){
 const t=T[i],d=D[i],n=order.indexOf(i),prev=order[(n+15)%16],next=order[(n+1)%16];
 deep.style.setProperty("--k",`var(--${rows[i>>2][2]})`);
-deep.innerHTML=`<div class="in"><nav><button data-i="${prev}">← ${T[prev][0]}</button><button data-i="-1">${tr("Уся лінія")}</button><button data-i="${next}">${T[next][0]} →</button></nav>
+deep.innerHTML=`<div class="in"><nav><button data-i="${prev}" aria-label="${T[prev][0]}">←<span class="nav-name"> ${T[prev][0]}</span></button><button data-i="-1">${tr("Уся лінія")}</button><button data-i="${next}" aria-label="${T[next][0]}"><span class="nav-name">${T[next][0]} </span>→</button></nav>
 <h2>${t[0]}</h2><p class="lead">${tr(t[1])}</p>${draw(i,true)}
 <h3>${tr("Як будується")}</h3><div class="cols"><div>${tr("Ствердження")}<p>${t[2]}</p></div><div>${tr("Заперечення")}<p>${t[3]}</p></div><div>${tr("Питання")}<p>${t[4]}</p></div></div>
 <h3>${tr("Коли вживаємо")}</h3><div class="cols">${d.slice(0,3).map(u=>{const [a,b]=u.split("|");return `<div>${tr(a)}<p>${mark(b)}</p></div>`}).join("")}</div>
@@ -355,7 +395,7 @@ dark=!dark;
 try{localStorage.setItem("tenseTheme",dark?"dark":"light")}catch(x){}
 paint()};
 paint();
-P.forEach(([i],n)=>btn[i].insertAdjacentHTML("beforeend",`<span class="nm${n%2?" low":""}">${["Past","Future in the Past","Present","Future"][i%4]}<br>${rows[i>>2][0]}</span>`));
+P.forEach(([i],n)=>btn[i].insertAdjacentHTML("beforeend",`<span class="nm${n%2?" low":""}">${["Past","Future in the Past","Present","Future"][i%4]} <br>${rows[i>>2][0]}</span>`));
 const board=document.createElement("canvas"),tools=document.createElement("div"),pen=board.getContext("2d"),sheets={};
 board.id="draw";
 tools.id="tools";
@@ -446,10 +486,11 @@ line.style.setProperty("--drop",Math.max(0,d)+"px")}
 setDrop();
 addEventListener("resize",setDrop);
 document.fonts.ready.then(setDrop);
+function prompt_(){return matchMedia("(max-width:700px)").matches?"Торкніться часу":"Наведіть на крапку в часі"}
 function rest(){
 world.classList.remove("up");
 say.style.removeProperty("--k");
-speak(tr("Наведіть на крапку в часі"))}
+speak(tr(prompt_()))}
 const still2=show,close2=hide,go2=go;
 show=i=>{
 world.classList.add("up");
@@ -490,6 +531,10 @@ try{localStorage.setItem("tenseLang",lang)}catch(x){}
 applyLang()};
 applyLang();
 document.fonts.ready.then(placeLang);
+// на телефоні групи йдуть одна за одною: заголовок, потім чотири часи
+P.forEach(([i],n)=>btn[i].style.order=Math.floor(n/4)*10+1+n%4);
+line.querySelectorAll(".z").forEach((z,n)=>z.style.order=n*10);
+matchMedia("(max-width:700px)").addEventListener("change",()=>{pinned=-1;hide()});
 </script>
 </body>
 </html>
