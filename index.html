@@ -25,8 +25,8 @@ h1{font:500 24px Alegreya,Georgia,serif;text-align:center}
 .z{position:absolute;top:68px;left:var(--x);transform:translateX(-50%);color:var(--mute);white-space:nowrap}
 .z.n{color:var(--now);font-weight:700}
 #now{position:absolute;left:61%;top:0;height:64px;width:2px;margin-left:-1px;background:var(--now)}
-#info{visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s,visibility 0s .35s;position:absolute;width:min(440px,calc(100vw - 32px));background:var(--card);border-top:4px solid var(--k);box-shadow:0 8px 30px #0003;padding:14px 16px;z-index:5}
-#info.open{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .35s,left .5s cubic-bezier(.3,0,.2,1)}
+#info{visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s;position:absolute;width:min(440px,calc(100vw - 32px));background:var(--card);border-top:4px solid var(--k);box-shadow:0 8px 30px #0003;padding:14px 16px;z-index:5}
+#info.open{visibility:visible;opacity:1;transition:opacity .4s}
 #info h2{font:800 23px/1.15 Alegreya,serif;color:var(--k)}
 #info svg{width:100%;height:auto;display:block;margin:6px 0}
 dl{display:grid;grid-template-columns:20px 1fr;margin:6px 0}
@@ -64,7 +64,6 @@ h1{font:800 clamp(30px,5vw,58px)/1.05 Alegreya,serif;animation:rise .8s both}
 .g.a0 path{transform-origin:18px 11px;animation:spin 3s linear infinite}
 .g.a1 path{stroke-dasharray:12 3;animation:march 1s linear infinite}
 .g.a2 path,.g.a3 path{stroke-dasharray:90;animation:draw 3s ease-in-out infinite}
-#info.open>*{animation:fade .5s both}
 @keyframes soft{from{opacity:0;transform:translateY(6px)}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes grow{from{transform:scale(0)}}
@@ -109,10 +108,41 @@ footer a{color:var(--ink);font-weight:700;text-underline-offset:4px}
 #deep .in>svg{display:block;width:100%;max-width:480px;height:auto;margin:12px auto 0 0}
 body{padding-bottom:48px}
 footer{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg);font-size:13px}
+#lang{position:absolute;z-index:4;height:34px;padding:0 14px;top:calc(env(safe-area-inset-top,0px) + 16px);font:700 14px "Alegreya Sans",sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;cursor:pointer}
 #theme{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:16px;z-index:4;display:flex;align-items:center;gap:6px;font:700 14px "Alegreya Sans",sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer}
 #world{display:flow-root}
 #world h1{top:-8px;height:34px}
 #theme{top:calc(env(safe-area-inset-top,0px) + 16px);right:24px;height:34px;padding:0 14px}
+.nm{position:absolute;top:37px;left:50%;transform:translateX(-50%);font:500 12px/1.15 "Alegreya Sans",sans-serif;color:var(--ink);background:var(--bg);padding:1px 3px;text-align:center;white-space:nowrap}
+@media(min-width:701px){#line{height:170px}.z{top:116px}}
+@media(min-width:1201px){.nm.low{top:72px}.nm.low:before{content:"";position:absolute;left:50%;bottom:100%;height:41px;width:1px;background:var(--mute);opacity:.5;z-index:-1}}
+@media(min-width:701px) and (max-width:1200px){.nm{writing-mode:vertical-rl}#line{height:210px}.z{top:160px}}
+@media(max-width:700px){.nm{left:74px;top:5px;transform:none;text-align:left}.z{left:200px;width:96px;white-space:normal}}
+#draw{position:fixed;left:0;top:0;width:100%;height:100%;z-index:22;pointer-events:none}
+#draw.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+#tools{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);z-index:26;display:flex;gap:8px}
+#tools button{font:700 14px "Alegreya Sans",sans-serif;background:var(--card);color:var(--ink);border:2px solid #e5202e;border-radius:20px;padding:8px 14px;cursor:pointer}
+#tools button[aria-pressed=true]{background:#e5202e;color:#fff}
+#tools svg{display:block;width:22px;height:22px}
+#tools button{border-radius:50%!important;padding:11px!important;color:#e5202e}
+#tools button[aria-pressed=true]{color:#fff}
+.nm{opacity:.45;transition:opacity .3s}
+.d:hover .nm,.d:focus-visible .nm,.d.on .nm{opacity:1;font-weight:700}
+.br{position:absolute;height:16px;opacity:.45;color:var(--ink);pointer-events:none;overflow:visible}
+.br.n{color:var(--now)}
+@media(min-width:701px){#line{height:206px}.z{top:158px}.br{top:134px}}
+@media(min-width:701px) and (max-width:1200px){#line{height:254px}.z{top:206px}.br{top:182px}}
+@media(max-width:700px){.br{display:none}}
+#info .more{justify-self:start;align-self:flex-start;margin-top:10px;font:700 16px "Alegreya Sans",sans-serif;background:var(--k);color:var(--card);border:0;border-radius:20px;padding:8px 20px;cursor:pointer}
+#opts{margin-top:46px}
+#say{margin-top:8px}
+@media(min-width:1201px){#world #opts{position:absolute;top:-8px;left:190px;right:210px;height:34px;margin:0;flex-wrap:nowrap;align-items:center;gap:14px;font-size:14px;white-space:nowrap}#say{margin-top:42px}}
+@media(min-width:701px){#world #say{min-height:1.4em;margin-top:38px}#world #line{margin-top:0}}
+@media(min-width:701px){
+#line{transform:translateY(var(--drop,0px));transition:transform .7s cubic-bezier(.65,0,.2,1)}
+#world.up #line{transform:none}
+#info.open{transition:opacity .4s .25s}
+}
 </style>
 </head>
 <body>
@@ -141,6 +171,10 @@ const T=[
 ["Future Perfect Continuous in the Past","Очікувана в минулому тривалість до майбутнього моменту. Вживається рідко.","would have been + V-ing","would not have been + V-ing","Would … have been + V-ing?","He said he would have been writing for an hour by 5.","Він сказав, що до п’ятої вже годину писатиме.","by then + for",[[3,"Future Perfect Continuous","те саме з погляду «зараз»"],[2,"Future Perfect in the Past","результат замість тривалості"]]],
 ["Present Perfect Continuous","Почалося в минулому й досі триває або щойно закінчилось.","have/has been + V-ing","have/has not been + V-ing","Have/Has … been + V-ing?","I have been writing for an hour.","Я пишу вже годину.","for, since, how long, all day",[[2,"Present Perfect","скільки зроблено, а не як довго"],[1,"Present Continuous","лише теперішній момент"]]],
 ["Future Perfect Continuous","Скільки часу дія вже триватиме на певний момент у майбутньому.","will have been + V-ing","will not have been + V-ing","Will … have been + V-ing?","By 5 I will have been writing for an hour.","О п’ятій буде вже година, як я пишу.","by … for …",[[2,"Future Perfect","результат замість тривалості"],[1,"Future Continuous","процес без підрахунку часу"]]]];
+const EN={"зараз": "now", "минуле": "past", "майбутнє": "future", "майбутнє з минулого": "future in the past", "до цього моменту": "up to this point", "Усі позначення": "All markers", "Наведіть на крапку в часі": "Hover over a point in time", "Підказки": "Signal words", "Детальніше": "Details", "Уся лінія": "Whole timeline", "Як будується": "Form", "Ствердження": "Affirmative", "Заперечення": "Negative", "Питання": "Question", "Коли вживаємо": "When to use it", "Приклад і слова-підказки": "Example and signal words", "Типова помилка": "Common mistake", "Не переплутайте": "Don’t confuse", "Автор": "Author", "Ігор Шуляк": "Ihor Shuliak", "Світла": "Light", "Темна": "Dark", "Червоний олівець": "Red pencil", "Карта часів англійської мови": "English Tenses Timeline", "те, що сталося ще раніше": "what happened even earlier", "тло, яке ця подія перериває": "the background this event interrupts", "дієслово, з погляду якого дивимось": "the verb that sets the point of view", "те саме, але з погляду «зараз»": "the same, but seen from now", "не загалом, а саме зараз": "not in general, but right now", "така сама подія в минулому": "the same kind of event in the past", "замінює Future після when та if": "replaces Future after when and if", "що буде вже готове": "what will already be done", "коротка подія, що перериває процес": "a short event that interrupts the process", "скільки процес уже тривав": "how long the process had been going on", "те саме з погляду «зараз»": "the same seen from now", "said, knew, thought": "said, knew, thought", "звичка, а не дія цієї миті": "a habit, not an action of this moment", "відколи це триває": "since when it has been going on", "факт без акценту на процесі": "a fact, with no focus on the process", "скільки це вже триватиме": "how long it will have lasted", "пізніша подія, точка відліку": "the later event, the reference point", "тривалість замість результату": "duration instead of result", "без вимоги встигнути до строку": "no deadline to meet", "якщо названо час: yesterday": "when the time is given: yesterday", "важливий процес, а не результат": "the process matters, not the result", "коли зроблю, без строку «до»": "when I’ll do it, with no deadline", "момент, до якого тривав процес": "the moment the process lasted up to", "результат замість тривалості": "result instead of duration", "скільки зроблено, а не як довго": "how much is done, not how long", "лише теперішній момент": "only the present moment", "процес без підрахунку часу": "a process, without counting the time", "Завершена дія": "Finished action", "Низка подій": "Series of events", "Колишня звичка": "Past habit", "Непряма мова": "Reported speech", "Обіцянка в минулому": "Promise in the past", "Прогноз у минулому": "Prediction in the past", "Звичка": "Habit", "Факт": "Fact", "Розклад": "Timetable", "Миттєве рішення": "Instant decision", "Прогноз": "Prediction", "Обіцянка": "Promise", "Процес у момент": "Process at a moment", "Перерваний процес": "Interrupted process", "Дві паралельні дії": "Two parallel actions", "Очікуваний процес": "Expected process", "План у минулому": "Plan in the past", "Припущення": "Assumption", "Дія зараз": "Action now", "Тимчасова ситуація": "Temporary situation", "Домовленість": "Arrangement", "Очікуваний хід подій": "Expected course of events", "Ввічливе питання": "Polite question", "Раніше за минуле": "Before a past moment", "До строку в минулому": "By a deadline in the past", "Очікуваний результат": "Expected result", "Строк у минулому": "Deadline in the past", "Результат зараз": "Result now", "Життєвий досвід": "Life experience", "Триває досі (стан)": "Still true (state)", "Готово до строку": "Done by a deadline", "Стаж на момент": "Duration by a moment", "Тривалість до моменту": "Duration up to a moment", "Причина в минулому": "Cause in the past", "Очікувана тривалість": "Expected duration", "Триває досі": "Still going on", "Видимий наслідок": "Visible result", "Повторення останнім часом": "Repeated lately", "Тривалість до події": "Duration up to an event", "Причина в майбутньому": "Cause in the future", "Завершена дія в минулому, коли відомо або зрозуміло коли.": "A finished action in the past, when the time is stated or clear.", "Майбутнє, про яке говорили чи думали в минулому.": "The future as it was talked or thought about in the past.", "Факти, звички, розклади. Те, що правда загалом.": "Facts, habits, timetables. Things that are true in general.", "Рішення в момент мовлення, прогноз, обіцянка.": "A decision made while speaking, a prediction, a promise.", "Процес, що тривав у певний момент минулого.": "A process going on at a certain moment in the past.", "Процес, який у минулому очікували в певний майбутній момент.": "A process expected in the past to be going on at a later moment.", "Дія відбувається зараз, тимчасово або вже запланована.": "An action happening now, temporary or already arranged.", "Процес, що триватиме в певний момент майбутнього.": "A process that will be going on at a certain moment in the future.", "Дія завершилася раніше за інший момент у минулому.": "An action completed before another moment in the past.", "Результат, який у минулому очікували до певного майбутнього моменту.": "A result expected in the past by a certain later moment.", "Дія в минулому, результат якої важливий зараз. Коли саме, не кажемо.": "A past action whose result matters now. We don’t say exactly when.", "Дія буде завершена до певного моменту в майбутньому.": "An action that will be completed before a certain moment in the future.", "Процес тривав якийсь час до іншого моменту в минулому.": "A process that lasted for some time up to another moment in the past.", "Очікувана в минулому тривалість до майбутнього моменту. Вживається рідко.": "A duration expected in the past up to a later moment. Rarely used.", "Почалося в минулому й досі триває або щойно закінчилось.": "Began in the past and is still going on or has just stopped.", "Скільки часу дія вже триватиме на певний момент у майбутньому.": "How long an action will have lasted by a certain moment in the future."};
+let lang="uk";
+try{if(localStorage.getItem("tenseLang")=="en")lang="en"}catch(e){}
+const tr=s=>lang=="en"&&EN[s]||s;
 const X=[70,150,230,315],NOW=230;
 const txt=(x,y,s,c="mute",z=12)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" fill="var(--${c})">${s}</text>`;
 const ln=(d,c="k",w=3,e="")=>`<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="${w}" ${e}/>`;
@@ -160,9 +194,9 @@ if(a==2)o+=dot(s)+ln(`M${s} 50Q${(s+r)/2} 16 ${r-3} 48`)+ln(`M${r-13} 45l11 4 1-
 else o+=wave(s,r)+ln(`M${s} 44V76`,"k",2);
 }
 if(full){
-o+=txt(NOW,96,"зараз","now",13)+txt(30,96,"минуле")+txt(345,96,"майбутнє");
+o+=txt(NOW,96,tr("зараз"),"now",13)+txt(30,96,tr("минуле"))+txt(345,96,tr("майбутнє"));
 if(fp)o+=txt(v,96,"said","mute",12);
-if(a>1&&col!=2)o+=txt(r,12,"до цього моменту","k");
+if(a>1&&col!=2)o+=txt(r,12,tr("до цього моменту"),"k");
 }
 return `<svg viewBox="0 ${full?0:14} 380 ${full?102:72}" aria-hidden="true">${o}</svg>`}
 const P=[[12,3],[8,8],[4,13],[0,18],[1,27],[5,32],[9,37],[13,42],[14,51],[10,56],[6,61],[2,66],[3,80],[7,85],[11,90],[15,95]];
@@ -184,7 +218,7 @@ try{localStorage.setItem("tenseMarks",JSON.stringify(on))}catch(e){}}
 all.onchange=()=>{on=on.map(()=>+all.checked);marks()};
 boxes.forEach((c,a)=>c.onchange=()=>{on[a]=+c.checked;marks()});
 marks();
-[["минуле",10,""],["майбутнє з минулого",34,""],["зараз",61,"n"],["майбутнє",87,""]].forEach(z=>line.insertAdjacentHTML("beforeend",`<span class="z ${z[2]}" style="--x:${z[1]}%">${z[0]}</span>`));
+[["минуле",10.5,""],["майбутнє з минулого",34.5,""],["зараз",58.5,"n"],["майбутнє",87.5,""]].forEach(z=>line.insertAdjacentHTML("beforeend",`<span class="z ${z[2]}" style="--x:${z[1]}%">${z[0]}</span>`));
 P.forEach(([i,x])=>{
 const b=document.createElement("button");
 b.className="d"+(i%4==1?" f":"");
@@ -200,7 +234,7 @@ function show(i){
 const t=T[i],rel=t[8].map(x=>T.findIndex(y=>y[0]==x[1]));
 btn.forEach((b,j)=>{b.classList.toggle("on",j==i);b.classList.toggle("rel",rel.includes(j))});
 info.style.setProperty("--k",`var(--${rows[i>>2][2]})`);
-info.innerHTML=`<h2>${t[0]}</h2><p>${t[1]}</p>${draw(i,true)}<dl><dt>+</dt><dd>${t[2]}</dd><dt>−</dt><dd>${t[3]}</dd><dt>?</dt><dd>${t[4]}</dd></dl><p><b>${t[5].replace(FORM,"<mark>$&</mark>")}</b></p><p class="m">${t[6]}</p><p class="m">Підказки: ${t[7]}</p>${t[8].map(x=>`<p class="m">${x[1]}: ${x[2]}</p>`).join("")}`;
+info.innerHTML=`<h2>${t[0]}</h2><p>${tr(t[1])}</p>${draw(i,true)}<dl><dt>+</dt><dd>${t[2]}</dd><dt>−</dt><dd>${t[3]}</dd><dt>?</dt><dd>${t[4]}</dd></dl><p><b>${t[5].replace(FORM,"<mark>$&</mark>")}</b></p>${lang=="en"?"":`<p class="m">${t[6]}</p>`}<p class="m">${tr("Підказки")}: ${t[7]}</p>${t[8].map(x=>`<p class="m">${x[1]}: ${tr(x[2])}</p>`).join("")}`;
 info.classList.add("open");
 const r=btn[i].getBoundingClientRect(),w=info.offsetWidth;
 info.style.left=Math.max(16,Math.min(innerWidth-w-16,r.left+r.width/2-w/2))+"px";
@@ -217,24 +251,27 @@ const h=m&&at>=m.index&&at<m.index+m[0].length;
 at+=w.length+1;
 return `<span class="${h?"h":""}" style="--n:${n}">${w}</span>`}).join("")}
 show=i=>{base(i);say.style.setProperty("--k",`var(--${rows[i>>2][2]})`);speak(T[i][5])};
-speak("Наведіть на крапку в часі");
+speak(tr("Наведіть на крапку в часі"));
 P.forEach(([i],n)=>btn[i].style.setProperty("--n",n));
 line.insertAdjacentHTML("beforeend",'<i id="flow"></i>');
 const clock=document.createElement("span");
 clock.id="clock";
 line.querySelector(".z.n").append(clock);
-function tick(){clock.textContent=new Date().toLocaleTimeString("uk-UA")}
+function tick(){clock.textContent=new Date().toLocaleTimeString(lang=="en"?"en-GB":"uk-UA")}
 tick();
 setInterval(tick,1000);
-let wait;
+let wait,pending=-1;
 btn.forEach((b,i)=>{
-b.onpointerenter=e=>{
-if(e.pointerType!="mouse")return;
+b.onpointerenter=null;
+b.onpointermove=e=>{
+if(e.pointerType!="mouse"||pending==i)return;
 clearTimeout(wait);
-wait=setTimeout(()=>show(i),140)};
+pending=i;
+wait=setTimeout(()=>{pending=-1;show(i)},140)};
 b.onpointerleave=e=>{
 if(e.pointerType!="mouse")return;
-clearTimeout(wait)}});
+clearTimeout(wait);
+pending=-1}});
 const D=[
 ["Завершена дія|I *visited* Lviv last year.","Низка подій|He *got up*, *ate* and *left*.","Колишня звичка|We *played* outside every day.","Did you went?","Did you go?"],
 ["Непряма мова|She said she *would call*.","Обіцянка в минулому|I promised I *would help*.","Прогноз у минулому|We knew it *would rain*.","He said he will come.","He said he would come."],
@@ -270,13 +307,13 @@ deep.style.transformOrigin=`${x}px ${y}px`}
 function fill(i){
 const t=T[i],d=D[i],n=order.indexOf(i),prev=order[(n+15)%16],next=order[(n+1)%16];
 deep.style.setProperty("--k",`var(--${rows[i>>2][2]})`);
-deep.innerHTML=`<div class="in"><nav><button data-i="${prev}">← ${T[prev][0]}</button><button data-i="-1">Уся лінія</button><button data-i="${next}">${T[next][0]} →</button></nav>
-<h2>${t[0]}</h2><p class="lead">${t[1]}</p>${draw(i,true)}
-<h3>Як будується</h3><div class="cols"><div>Ствердження<p>${t[2]}</p></div><div>Заперечення<p>${t[3]}</p></div><div>Питання<p>${t[4]}</p></div></div>
-<h3>Коли вживаємо</h3><div class="cols">${d.slice(0,3).map(u=>{const [a,b]=u.split("|");return `<div>${a}<p>${mark(b)}</p></div>`}).join("")}</div>
-<h3>Приклад і слова-підказки</h3><p class="lead">${t[5].replace(FORM,"<mark>$&</mark>")}<br>${t[6]}<br>${t[7]}</p>
-<h3>Типова помилка</h3><p class="lead"><span class="bad">${d[3]}</span><br><b>${d[4]}</b></p>
-<h3>Не переплутайте</h3><div class="cols">${t[8].map(x=>`<div><button data-i="${T.findIndex(y=>y[0]==x[1])}">${x[1]}</button><p>${x[2]}</p></div>`).join("")}</div></div>`;
+deep.innerHTML=`<div class="in"><nav><button data-i="${prev}">← ${T[prev][0]}</button><button data-i="-1">${tr("Уся лінія")}</button><button data-i="${next}">${T[next][0]} →</button></nav>
+<h2>${t[0]}</h2><p class="lead">${tr(t[1])}</p>${draw(i,true)}
+<h3>${tr("Як будується")}</h3><div class="cols"><div>${tr("Ствердження")}<p>${t[2]}</p></div><div>${tr("Заперечення")}<p>${t[3]}</p></div><div>${tr("Питання")}<p>${t[4]}</p></div></div>
+<h3>${tr("Коли вживаємо")}</h3><div class="cols">${d.slice(0,3).map(u=>{const [a,b]=u.split("|");return `<div>${tr(a)}<p>${mark(b)}</p></div>`}).join("")}</div>
+<h3>${tr("Приклад і слова-підказки")}</h3><p class="lead">${t[5].replace(FORM,"<mark>$&</mark>")}<br>${lang=="en"?"":t[6]+"<br>"}${t[7]}</p>
+<h3>${tr("Типова помилка")}</h3><p class="lead"><span class="bad">${d[3]}</span><br><b>${d[4]}</b></p>
+<h3>${tr("Не переплутайте")}</h3><div class="cols">${t[8].map(x=>`<div><button data-i="${T.findIndex(y=>y[0]==x[1])}">${x[1]}</button><p>${tr(x[2])}</p></div>`).join("")}</div></div>`;
 deep.querySelectorAll("[data-i]").forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.i)})}
 async function go(i){
 if(busy||i==cur)return;
@@ -295,8 +332,7 @@ deep.querySelector('[data-i="-1"]').focus({preventScroll:true})}
 document.documentElement.style.overflow=i>=0?"hidden":"";
 busy=false}
 btn.forEach((b,i)=>{
-b.onclick=e=>{e.stopPropagation();go(i)};
-b.addEventListener("wheel",e=>{if(e.deltaY<0){e.preventDefault();go(i)}},{passive:false})});
+b.onclick=e=>{e.stopPropagation();go(i)}});
 document.addEventListener("keydown",e=>{
 if(cur<0)return;
 const n=order.indexOf(cur);
@@ -311,13 +347,149 @@ let dark=true;
 try{dark=localStorage.getItem("tenseTheme")!="light"}catch(e){}
 function paint(){
 document.documentElement.toggleAttribute("data-dark",dark);
-theme.textContent=dark?"☀ Світла":"☾ Темна"}
+theme.textContent=dark?"☀ "+tr("Світла"):"☾ "+tr("Темна");
+placeLang()}
 theme.onclick=e=>{
 e.stopPropagation();
 dark=!dark;
 try{localStorage.setItem("tenseTheme",dark?"dark":"light")}catch(x){}
 paint()};
 paint();
+P.forEach(([i],n)=>btn[i].insertAdjacentHTML("beforeend",`<span class="nm${n%2?" low":""}">${["Past","Future in the Past","Present","Future"][i%4]}<br>${rows[i>>2][0]}</span>`));
+const board=document.createElement("canvas"),tools=document.createElement("div"),pen=board.getContext("2d"),sheets={};
+board.id="draw";
+tools.id="tools";
+tools.innerHTML='<button type="button" aria-pressed="false" aria-label="Червоний олівець" title="Червоний олівець"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4M5 15l4 4"/></svg></button>';
+document.body.append(board,tools);
+const pencil=tools.firstChild;
+let stroke=null;
+const shift=()=>cur>=0?deep.scrollTop:scrollY;
+const sheet=()=>sheets[cur]||(sheets[cur]=[]);
+function redraw(){
+pen.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+pen.clearRect(0,0,innerWidth,innerHeight);
+pen.strokeStyle="#e5202e";
+pen.lineWidth=4;
+pen.lineCap=pen.lineJoin="round";
+const dy=shift();
+sheet().forEach(s=>{
+pen.beginPath();
+pen.moveTo(s[0][0],s[0][1]-dy);
+s.forEach(p=>pen.lineTo(p[0],p[1]-dy));
+pen.stroke()})}
+function fit(){
+board.width=innerWidth*devicePixelRatio;
+board.height=innerHeight*devicePixelRatio;
+redraw()}
+board.onpointerdown=e=>{
+if(e.button)return;
+board.setPointerCapture(e.pointerId);
+stroke=[[e.clientX,e.clientY+shift()]];
+sheet().push(stroke);
+redraw()};
+board.onpointermove=e=>{
+if(!stroke)return;
+stroke.push([e.clientX,e.clientY+shift()]);
+redraw()};
+board.onpointerup=board.onpointercancel=()=>stroke=null;
+board.onclick=e=>e.stopPropagation();
+board.addEventListener("wheel",e=>(cur>=0?deep:window).scrollBy(0,e.deltaY),{passive:true});
+tools.onclick=e=>e.stopPropagation();
+pencil.onclick=()=>{
+const active=board.classList.toggle("on");
+pencil.setAttribute("aria-pressed",active);
+if(!active){stroke=null;for(const k in sheets)delete sheets[k];redraw()}};
+const travel=go;
+go=async i=>{
+if(busy||i==cur)return;
+board.style.visibility="hidden";
+await travel(i);
+board.style.visibility="";
+redraw()};
+addEventListener("scroll",redraw);
+deep.addEventListener("scroll",redraw);
+addEventListener("resize",fit);
+fit();
+[10.5,34.5,58.5,87.5].forEach((c,n)=>{
+line.insertAdjacentHTML("beforeend",`<svg class="br${n==2?" n":""}" style="left:${c-10}%;width:20%" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q0 8 6 8H44Q50 8 50 16Q50 8 56 8H94Q100 8 100 0" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`)});
+const plain=show;
+show=i=>{
+plain(i);
+info.insertAdjacentHTML("beforeend",`<button type="button" class="more">${tr("Детальніше")} →</button>`);
+info.lastChild.onclick=e=>{e.stopPropagation();go(i)}};
+world.insertBefore(opts,say);
+const under=show;
+show=i=>{
+under(i);
+const r=btn[i].querySelector(".nm").getBoundingClientRect();
+const m=getComputedStyle(line).transform;
+info.style.top=r.bottom+scrollY+6-(m=="none"?0:new DOMMatrix(m).m42)+"px"};
+const place=show,off=hide;
+let fadeTimer,shown=-1;
+show=i=>{
+clearTimeout(fadeTimer);
+const open=info.classList.contains("open");
+if(open&&i==shown)return;
+shown=i;
+if(!open){place(i);return}
+info.classList.remove("open");
+fadeTimer=setTimeout(()=>place(i),250)};
+hide=()=>{
+clearTimeout(fadeTimer);
+shown=-1;
+off()};
+// у спокої лінія по середині екрана, при виборі точки піднімається
+function setDrop(){
+const top=world.offsetTop+line.offsetTop;
+const d=Math.min(innerHeight/2-top-40,innerHeight-top-line.offsetHeight-40);
+line.style.setProperty("--drop",Math.max(0,d)+"px")}
+setDrop();
+addEventListener("resize",setDrop);
+document.fonts.ready.then(setDrop);
+function rest(){
+world.classList.remove("up");
+say.style.removeProperty("--k");
+speak(tr("Наведіть на крапку в часі"))}
+const still2=show,close2=hide,go2=go;
+show=i=>{
+world.classList.add("up");
+still2(i)};
+hide=()=>{
+close2();
+if(!busy)rest()};
+go=async i=>{
+await go2(i);
+if(cur<0&&!busy)rest()};
+// мова інтерфейсу
+const langBtn=document.createElement("button");
+langBtn.id="lang";langBtn.type="button";
+document.body.append(langBtn);
+function placeLang(){
+const b=document.getElementById("lang");
+if(b)b.style.right=32+theme.offsetWidth+"px"}
+function applyLang(){
+document.documentElement.lang=lang;
+document.title=tr("Карта часів англійської мови");
+langBtn.textContent=lang=="en"?"UA":"EN";
+langBtn.title=langBtn.ariaLabel=lang=="en"?"Українська":"English";
+all.parentNode.lastChild.textContent=tr("Усі позначення");
+const zones=["минуле","майбутнє з минулого","зараз","майбутнє"];
+line.querySelectorAll(".z").forEach((z,n)=>z.firstChild.textContent=tr(zones[n]));
+const foot=document.querySelector("footer");
+foot.firstChild.textContent=tr("Автор")+": ";
+foot.querySelector("a").textContent=tr("Ігор Шуляк");
+pencil.title=tr("Червоний олівець");
+pencil.setAttribute("aria-label",pencil.title);
+tick();paint();
+pinned=-1;hide();
+setDrop()}
+langBtn.onclick=e=>{
+e.stopPropagation();
+lang=lang=="en"?"uk":"en";
+try{localStorage.setItem("tenseLang",lang)}catch(x){}
+applyLang()};
+applyLang();
+document.fonts.ready.then(placeLang);
 </script>
 </body>
 </html>
