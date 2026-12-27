@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-dark>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,8 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6f8;--line:#d5e0e8;--ink:#17253d;--mute:#5a6880;--card:#fff;--now:#d3202f;--s:#1f5fbf;--c:#0d7d62;--p:#7a3fa8;--pc:#a86200;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#152033;--line:#26354f;--ink:#e8eef7;--mute:#9dabc2;--card:#1c2a41;--now:#ff6b73;--s:#7fb0ff;--c:#55d1ae;--p:#cb9bf0;--pc:#f0b152;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#152033;--line:#26354f;--ink:#e8eef7;--mute:#9dabc2;--card:#1c2a41;--now:#ff6b73;--s:#7fb0ff;--c:#55d1ae;--p:#cb9bf0;--pc:#f0b152;color-scheme:dark}
+:root[data-dark]{--bg:#152033;--line:#26354f;--ink:#e8eef7;--mute:#9dabc2;--card:#1c2a41;--now:#ff6b73;--s:#7fb0ff;--c:#55d1ae;--p:#cb9bf0;--pc:#f0b152;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 "Alegreya Sans",system-ui,sans-serif;padding:24px}
@@ -110,6 +109,10 @@ footer a{color:var(--ink);font-weight:700;text-underline-offset:4px}
 #deep .in>svg{display:block;width:100%;max-width:480px;height:auto;margin:12px auto 0 0}
 body{padding-bottom:48px}
 footer{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg);font-size:13px}
+#theme{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:16px;z-index:4;display:flex;align-items:center;gap:6px;font:700 14px "Alegreya Sans",sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer}
+#world{display:flow-root}
+#world h1{top:-8px;height:34px}
+#theme{top:calc(env(safe-area-inset-top,0px) + 16px);right:24px;height:34px;padding:0 14px}
 </style>
 </head>
 <body>
@@ -300,6 +303,21 @@ const n=order.indexOf(cur);
 if(e.key=="Escape")go(-1);
 if(e.key=="ArrowRight")go(order[(n+1)%16]);
 if(e.key=="ArrowLeft")go(order[(n+15)%16])});
+const theme=document.createElement("button");
+theme.id="theme";
+theme.type="button";
+document.body.append(theme);
+let dark=true;
+try{dark=localStorage.getItem("tenseTheme")!="light"}catch(e){}
+function paint(){
+document.documentElement.toggleAttribute("data-dark",dark);
+theme.textContent=dark?"☀ Світла":"☾ Темна"}
+theme.onclick=e=>{
+e.stopPropagation();
+dark=!dark;
+try{localStorage.setItem("tenseTheme",dark?"dark":"light")}catch(x){}
+paint()};
+paint();
 </script>
 </body>
 </html>
