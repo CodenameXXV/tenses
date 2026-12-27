@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карта часів англійської мови</title>
+<meta name="claude:search" content="Інтерактивна шкала 16 часових форм англійської мови для уроків. Наведіть на час, щоб побачити його малюнок на осі, формули, приклади та зв’язки з іншими часами. English tenses timeline.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--line:#d5e0e8;--ink:#17253d;--mute:#5a6880;--card:#fff;--now:#d3202f;--s:#1f5fbf;--c:#0d7d62;--p:#7a3fa8;--pc:#a86200;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#152033;--line:#26354f;--ink:#e8eef7;--mute:#9dabc2;--card:#1c2a41;--now:#ff6b73;--s:#7fb0ff;--c:#55d1ae;--p:#cb9bf0;--pc:#f0b152;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#152033;--line:#26354f;--ink:#e8eef7;--mute:#9dabc2;--card:#1c2a41;--now:#ff6b73;--s:#7fb0ff;--c:#55d1ae;--p:#cb9bf0;--pc:#f0b152;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Alegreya Sans",system-ui,sans-serif;padding:24px}
+h1{font:500 24px Alegreya,Georgia,serif;text-align:center}
+#line{position:relative;height:120px;margin:4vh 16px 0}
+#line:before{content:"";position:absolute;left:0;right:0;top:39px;height:2px;background:var(--ink)}
+#line:after{content:"";position:absolute;right:-10px;top:33px;border:7px solid transparent;border-left-color:var(--ink)}
+.d{position:absolute;top:20px;left:var(--x);width:40px;height:40px;margin-left:-20px;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.d:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--k);border:3px solid var(--k);transition:transform .45s ease,box-shadow .45s ease}
+.d.f:before{background:var(--bg)}
+.d.on:before{transform:scale(1.6)}
+.d.rel:before{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--k)}
+.d:focus-visible{outline:2px solid var(--ink);border-radius:50%}
+.z{position:absolute;top:68px;left:var(--x);transform:translateX(-50%);color:var(--mute);white-space:nowrap}
+.z.n{color:var(--now);font-weight:700}
+#now{position:absolute;left:61%;top:0;height:64px;width:2px;margin-left:-1px;background:var(--now)}
+#info{visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s,visibility 0s .35s;position:absolute;width:min(440px,calc(100vw - 32px));background:var(--card);border-top:4px solid var(--k);box-shadow:0 8px 30px #0003;padding:14px 16px;z-index:5}
+#info.open{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .35s,left .5s cubic-bezier(.3,0,.2,1)}
+#info h2{font:800 23px/1.15 Alegreya,serif;color:var(--k)}
+#info svg{width:100%;height:auto;display:block;margin:6px 0}
+dl{display:grid;grid-template-columns:20px 1fr;margin:6px 0}
+dt{font-weight:700;color:var(--k)}
+.m{color:var(--mute);font-size:14px}
+.g{position:absolute;bottom:30px;left:2px;width:36px;height:22px;display:none;color:var(--k);pointer-events:none}
+.s0 .a0,.s1 .a1,.s2 .a2,.s3 .a3{display:block}
+#opts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:16px}
+#opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+#opts input{width:18px;height:18px;accent-color:var(--k,var(--ink))}
+#opts svg{width:36px;height:22px;color:var(--k)}
+@media(max-width:700px){
+.g{left:34px;bottom:auto;top:9px}
+html,body{height:auto}
+#line{height:900px;margin:24px 0 45vh}
+#line:before{left:39px;right:auto;top:0;bottom:0;width:2px;height:auto}
+#line:after{left:33px;right:auto;top:auto;bottom:-10px;border-color:transparent;border-top-color:var(--ink)}
+.d{left:20px;top:var(--x)}
+.z{left:110px;top:var(--x);transform:translateY(8px)}
+#now{left:14px;top:61%;width:52px;height:2px;margin:19px 0 0}
+#info{position:fixed;left:16px!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:45vh;overflow:auto}
+}
+h1{font:800 clamp(30px,5vw,58px)/1.05 Alegreya,serif;animation:rise .8s both}
+#say{min-height:2.8em;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .28em;margin:2vh auto 0;font:500 clamp(22px,3.4vw,40px)/1.2 Alegreya,serif;color:var(--k,var(--mute));text-align:center}
+#say span{animation:soft .6s ease-out both;animation-delay:calc(var(--n)*35ms)}
+#line:before{transform-origin:left;animation:grow 1.4s cubic-bezier(.6,0,.2,1) both}
+#line:after{animation:fade .3s 1.3s both}
+.d:before{animation:pop .5s cubic-bezier(.2,2,.4,1) backwards;animation-delay:calc(.2s + var(--n)*70ms)}
+.d.on:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid var(--k);animation:ring 1.8s ease-out infinite}
+.z{animation:fade .8s 1.2s both}
+#clock{display:block;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+#now:after{content:"";position:absolute;left:-6px;top:32px;width:14px;height:14px;border-radius:50%;border:2px solid var(--now);animation:ring 2s ease-out infinite}
+#flow{position:absolute;top:38px;left:0;width:70px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--now));animation:flow 8s linear infinite;pointer-events:none}
+.g{animation:pop .4s both}
+.g.a0 path{transform-origin:18px 11px;animation:spin 3s linear infinite}
+.g.a1 path{stroke-dasharray:12 3;animation:march 1s linear infinite}
+.g.a2 path,.g.a3 path{stroke-dasharray:90;animation:draw 3s ease-in-out infinite}
+#info.open>*{animation:fade .5s both}
+@keyframes soft{from{opacity:0;transform:translateY(6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes grow{from{transform:scale(0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;scale:0}}
+@keyframes ring{to{transform:scale(3);opacity:0}}
+@keyframes flow{from{left:0;opacity:0}10%,90%{opacity:1}to{left:calc(100% - 70px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes march{to{stroke-dashoffset:-30}}
+@keyframes draw{0%{stroke-dashoffset:90}50%,100%{stroke-dashoffset:0}}
+@keyframes draw1{from{stroke-dashoffset:700}}
+@media(max-width:700px){#line:before{transform-origin:top}#flow{display:none}#now:after{left:19px;top:-6px}.z #clock{text-align:left}}
+#say span{color:var(--ink)}
+#say span.h{color:var(--k);font-weight:800;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px}
+mark{color:var(--k);background:none;font-weight:800;border-bottom:3px solid var(--k)}
+body{overflow-x:hidden}
+#deep{display:none;position:fixed;inset:0;overflow:auto;z-index:20;background:var(--bg);padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(40px + env(safe-area-inset-bottom,0px))}
+.in{max-width:1000px;margin:auto}
+#deep nav{display:flex;justify-content:space-between;gap:8px}
+#deep button{font:700 16px "Alegreya Sans",sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--k);padding:8px 14px;cursor:pointer}
+#deep h2{font:800 clamp(34px,7vw,76px)/1.05 Alegreya,serif;color:var(--k);margin:24px 0 8px}
+#deep h3{font:800 24px Alegreya,serif;margin:32px 0 10px;border-bottom:2px solid var(--k)}
+#deep .lead{font-size:21px}
+#deep .in>svg{width:100%;height:auto;margin-top:16px}
+#deep .in>svg path:not([stroke-dasharray]){stroke-dasharray:700;animation:draw1 2s .7s ease-out both}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cols>div{border-left:4px solid var(--k);padding-left:12px}
+.cols p{font:500 21px/1.35 Alegreya,serif;margin-top:4px}
+.bad{text-decoration:line-through;color:var(--now)}
+#world{position:relative}
+#world h1{position:absolute;left:0;top:-8px;display:flex;align-items:center;gap:8px;font:800 18px/1 Alegreya,serif}
+#world h1 svg{width:34px;height:20px}
+#say{margin-top:44px}
+footer{margin-top:24vh;text-align:center;color:var(--mute);font-size:15px}
+footer a{color:var(--ink);font-weight:700;text-underline-offset:4px}
+@media(min-width:701px){
+#info{width:min(860px,calc(100vw - 32px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-content:start}
+#info>*{grid-column:2}
+#info>svg{grid-column:1;grid-row:1/span 20;align-self:center;margin:0}
+}
+@media(max-width:700px){#info{display:flex;flex-direction:column}#info>*{flex:none}#info>svg{order:-1}}
+#deep .in>svg{display:block;width:100%;max-width:480px;height:auto;margin:12px auto 0 0}
+body{padding-bottom:48px}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg);font-size:13px}
+</style>
+</head>
+<body>
+<h1><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 10H33" stroke="currentColor" stroke-width="2"/><path d="M22 2V18" stroke="var(--now)" stroke-width="2"/><circle cx="8" cy="10" r="4" fill="var(--s)"/><circle cx="22" cy="10" r="4" fill="var(--c)"/></svg>English Tenses</h1>
+<div id="say"></div>
+<div id="opts"></div>
+<div id="line"><i id="now"></i></div>
+<div id="info" aria-live="polite"></div>
+<footer>Автор: <a href="https://codenamexxv.github.io/teacher/" target="_blank" rel="noopener">Ігор Шуляк</a></footer>
+<script>
+const rows=[["Simple","факт або подія","s"],["Continuous","процес у певний момент","c"],["Perfect","результат до моменту","p"],["Perfect Continuous","скільки вже триває","pc"]];
+const T=[
+["Past Simple","Завершена дія в минулому, коли відомо або зрозуміло коли.","V2 (-ed)","did not + V1","Did … + V1?","I wrote a letter yesterday.","Я вчора написав листа.","yesterday, ago, last week, in 2010",[[3,"Past Perfect","те, що сталося ще раніше"],[1,"Past Continuous","тло, яке ця подія перериває"]]],
+["Future Simple in the Past","Майбутнє, про яке говорили чи думали в минулому.","would + V1","would not + V1","Would … + V1?","He said he would write a letter.","Він сказав, що напише листа.","said that, knew that, the next day",[[3,"Past Simple","дієслово, з погляду якого дивимось"],[3,"Future Simple","те саме, але з погляду «зараз»"]]],
+["Present Simple","Факти, звички, розклади. Те, що правда загалом.","V1 (he/she/it: V-s)","do/does not + V1","Do/Does … + V1?","I write letters every week.","Я пишу листи щотижня.","always, usually, often, every day",[[1,"Present Continuous","не загалом, а саме зараз"],[3,"Past Simple","така сама подія в минулому"]]],
+["Future Simple","Рішення в момент мовлення, прогноз, обіцянка.","will + V1","will not + V1","Will … + V1?","I will write a letter tomorrow.","Я напишу листа завтра.","tomorrow, next week, in a year, soon",[[2,"Present Simple","замінює Future після when та if"],[3,"Future Perfect","що буде вже готове"]]],
+["Past Continuous","Процес, що тривав у певний момент минулого.","was/were + V-ing","was/were not + V-ing","Was/Were … + V-ing?","I was writing a letter at 5 p.m.","Я писав листа о 17:00.","at 5 yesterday, while, when, all evening",[[0,"Past Simple","коротка подія, що перериває процес"],[2,"Past Perfect Continuous","скільки процес уже тривав"]]],
+["Future Continuous in the Past","Процес, який у минулому очікували в певний майбутній момент.","would be + V-ing","would not be + V-ing","Would … be + V-ing?","He said he would be writing at 5.","Він сказав, що о п’ятій писатиме.","said that … at that time",[[1,"Future Continuous","те саме з погляду «зараз»"],[0,"Past Simple","said, knew, thought"]]],
+["Present Continuous","Дія відбувається зараз, тимчасово або вже запланована.","am/is/are + V-ing","am/is/are not + V-ing","Am/Is/Are … + V-ing?","I am writing a letter now.","Я зараз пишу листа.","now, at the moment, Look!, today",[[0,"Present Simple","звичка, а не дія цієї миті"],[3,"Present Perfect Continuous","відколи це триває"]]],
+["Future Continuous","Процес, що триватиме в певний момент майбутнього.","will be + V-ing","will not be + V-ing","Will … be + V-ing?","I will be writing at 5 tomorrow.","Завтра о п’ятій я писатиму.","at this time tomorrow, at 5, all day",[[0,"Future Simple","факт без акценту на процесі"],[3,"Future Perfect Continuous","скільки це вже триватиме"]]],
+["Past Perfect","Дія завершилася раніше за інший момент у минулому.","had + V3","had not + V3","Had … + V3?","I had written the letter before she came.","Я написав листа до того, як вона прийшла.","before, after, by 5 o’clock, already",[[0,"Past Simple","пізніша подія, точка відліку"],[3,"Past Perfect Continuous","тривалість замість результату"]]],
+["Future Perfect in the Past","Результат, який у минулому очікували до певного майбутнього моменту.","would have + V3","would not have + V3","Would … have + V3?","He said he would have written it by 5.","Він сказав, що напише його до п’ятої.","by that time, by then",[[2,"Future Perfect","те саме з погляду «зараз»"],[1,"Future Simple in the Past","без вимоги встигнути до строку"]]],
+["Present Perfect","Дія в минулому, результат якої важливий зараз. Коли саме, не кажемо.","have/has + V3","have/has not + V3","Have/Has … + V3?","I have written the letter.","Я написав листа (ось він).","already, yet, just, ever, never, since",[[0,"Past Simple","якщо названо час: yesterday"],[3,"Present Perfect Continuous","важливий процес, а не результат"]]],
+["Future Perfect","Дія буде завершена до певного моменту в майбутньому.","will have + V3","will not have + V3","Will … have + V3?","I will have written it by Friday.","Я напишу його до п’ятниці.","by Friday, by then, before",[[0,"Future Simple","коли зроблю, без строку «до»"],[3,"Future Perfect Continuous","тривалість замість результату"]]],
+["Past Perfect Continuous","Процес тривав якийсь час до іншого моменту в минулому.","had been + V-ing","had not been + V-ing","Had … been + V-ing?","I had been writing for an hour when she came.","Я вже годину писав, коли вона прийшла.","for, since, before, when",[[0,"Past Simple","момент, до якого тривав процес"],[2,"Past Perfect","результат замість тривалості"]]],
+["Future Perfect Continuous in the Past","Очікувана в минулому тривалість до майбутнього моменту. Вживається рідко.","would have been + V-ing","would not have been + V-ing","Would … have been + V-ing?","He said he would have been writing for an hour by 5.","Він сказав, що до п’ятої вже годину писатиме.","by then + for",[[3,"Future Perfect Continuous","те саме з погляду «зараз»"],[2,"Future Perfect in the Past","результат замість тривалості"]]],
+["Present Perfect Continuous","Почалося в минулому й досі триває або щойно закінчилось.","have/has been + V-ing","have/has not been + V-ing","Have/Has … been + V-ing?","I have been writing for an hour.","Я пишу вже годину.","for, since, how long, all day",[[2,"Present Perfect","скільки зроблено, а не як довго"],[1,"Present Continuous","лише теперішній момент"]]],
+["Future Perfect Continuous","Скільки часу дія вже триватиме на певний момент у майбутньому.","will have been + V-ing","will not have been + V-ing","Will … have been + V-ing?","By 5 I will have been writing for an hour.","О п’ятій буде вже година, як я пишу.","by … for …",[[2,"Future Perfect","результат замість тривалості"],[1,"Future Continuous","процес без підрахунку часу"]]]];
+const X=[70,150,230,315],NOW=230;
+const txt=(x,y,s,c="mute",z=12)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" fill="var(--${c})">${s}</text>`;
+const ln=(d,c="k",w=3,e="")=>`<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="${w}" ${e}/>`;
+const SYNC="M10 11A8 8 0 0 1 24 5M25 0v6h-6M26 11A8 8 0 0 1 12 17M11 22v-6h6";
+function wave(a,b){let d=`M${a} 60`;const n=Math.round((b-a)/10),s=(b-a)/n;for(let i=0;i<n;i++)d+=`q${s/2} ${i%2?10:-10} ${s} 0`;return ln(d)}
+const dot=(x,c="k")=>`<circle cx="${x}" cy="60" r="7" fill="var(--${c})"/>`;
+function draw(i,full){
+const col=i%4,a=i>>2,fp=col==1,r=fp?170:X[col],v=70;
+let o=ln("M8 60H372","mute",1.5)+ln("M364 55l8 5-8 5","mute",1.5)+ln(`M${NOW} 18V82`,"now",2);
+if(fp)o+=dot(v,"mute")+ln(`M${v} 48C${v+20} 14 ${r-20} 14 ${r} 48`,"mute",1.5,'stroke-dasharray="4 4"')+ln(`M${r-10} 43l10 5 1-11`,"mute",1.5);
+if(a==0)o+=col==2?[150,190,230,270,310].map(x=>dot(x)).join("")+ln(SYNC,"k",2,'transform="translate(205 16) scale(1.4)"'):dot(r);
+if(a==1)o+=wave(r-35,r+35)+ln(`M${r} 40V76`,"k",2);
+if(a>1){
+const s=r-60;
+o+=ln(`M${r} 40V76`,"k",2);
+if(a==2)o+=dot(s)+ln(`M${s} 50Q${(s+r)/2} 16 ${r-3} 48`)+ln(`M${r-13} 45l11 4 1-12`);
+else o+=wave(s,r)+ln(`M${s} 44V76`,"k",2);
+}
+if(full){
+o+=txt(NOW,96,"зараз","now",13)+txt(30,96,"минуле")+txt(345,96,"майбутнє");
+if(fp)o+=txt(v,96,"said","mute",12);
+if(a>1&&col!=2)o+=txt(r,12,"до цього моменту","k");
+}
+return `<svg viewBox="0 ${full?0:14} 380 ${full?102:72}" aria-hidden="true">${o}</svg>`}
+const P=[[12,3],[8,8],[4,13],[0,18],[1,27],[5,32],[9,37],[13,42],[14,51],[10,56],[6,61],[2,66],[3,80],[7,85],[11,90],[15,95]];
+const line=document.getElementById("line"),info=document.getElementById("info"),btn=[];
+let pinned=-1;
+const FORM=/\b(?:(?:would|will|was|am|had|have|be|been) )*(?:wrote|written|writing|write)\b/;
+const wv="q3-5 6 0t6 0t6 0",arc="M6 17Q18-2 30 15M23 14l7 1v-7";
+const glyph=[`<circle cx="18" cy="13" r="4" fill="currentColor"/>`,`M6 12${wv}q3-5 6 0`,arc,`${arc}M8 19${wv}`].map((d,a)=>`<svg viewBox="0 0 36 22" aria-hidden="true">${a?`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/>`:d}</svg>`);
+const opts=document.getElementById("opts");
+let on=[0,0,0,0];
+try{const v=JSON.parse(localStorage.getItem("tenseMarks"));if(Array.isArray(v))on=v}catch(e){}
+opts.innerHTML=`<label><input type="checkbox" id="all">Усі позначення</label>`+rows.map((r,a)=>`<label style="--k:var(--${r[2]})"><input type="checkbox" data-a="${a}">${glyph[a]}${r[0]}</label>`).join("");
+const all=document.getElementById("all"),boxes=[...opts.querySelectorAll("[data-a]")];
+function marks(){
+boxes.forEach((c,a)=>{c.checked=!!on[a];line.classList.toggle("s"+a,!!on[a])});
+all.checked=on.every(Boolean);
+all.indeterminate=!all.checked&&on.some(Boolean);
+try{localStorage.setItem("tenseMarks",JSON.stringify(on))}catch(e){}}
+all.onchange=()=>{on=on.map(()=>+all.checked);marks()};
+boxes.forEach((c,a)=>c.onchange=()=>{on[a]=+c.checked;marks()});
+marks();
+[["минуле",10,""],["майбутнє з минулого",34,""],["зараз",61,"n"],["майбутнє",87,""]].forEach(z=>line.insertAdjacentHTML("beforeend",`<span class="z ${z[2]}" style="--x:${z[1]}%">${z[0]}</span>`));
+P.forEach(([i,x])=>{
+const b=document.createElement("button");
+b.className="d"+(i%4==1?" f":"");
+b.style.cssText=`--x:${x}%;--k:var(--${rows[i>>2][2]})`;
+b.setAttribute("aria-label",T[i][0]);
+b.innerHTML=(i==2?`<svg viewBox="0 0 36 22" aria-hidden="true">${ln(SYNC,"k",2)}</svg>`:glyph[i>>2]).replace("<svg",`<svg class="g a${i>>2}"`);
+b.onpointerenter=e=>{if(e.pointerType=="mouse"&&pinned<0)show(i)};
+b.onpointerleave=e=>{if(e.pointerType=="mouse"&&pinned<0)hide()};
+b.onfocus=()=>{if(pinned<0)show(i)};
+b.onclick=e=>{e.stopPropagation();pinned=pinned==i?-1:i;pinned<0?hide():show(i)};
+line.append(b);btn[i]=b});
+function show(i){
+const t=T[i],rel=t[8].map(x=>T.findIndex(y=>y[0]==x[1]));
+btn.forEach((b,j)=>{b.classList.toggle("on",j==i);b.classList.toggle("rel",rel.includes(j))});
+info.style.setProperty("--k",`var(--${rows[i>>2][2]})`);
+info.innerHTML=`<h2>${t[0]}</h2><p>${t[1]}</p>${draw(i,true)}<dl><dt>+</dt><dd>${t[2]}</dd><dt>−</dt><dd>${t[3]}</dd><dt>?</dt><dd>${t[4]}</dd></dl><p><b>${t[5].replace(FORM,"<mark>$&</mark>")}</b></p><p class="m">${t[6]}</p><p class="m">Підказки: ${t[7]}</p>${t[8].map(x=>`<p class="m">${x[1]}: ${x[2]}</p>`).join("")}`;
+info.classList.add("open");
+const r=btn[i].getBoundingClientRect(),w=info.offsetWidth;
+info.style.left=Math.max(16,Math.min(innerWidth-w-16,r.left+r.width/2-w/2))+"px";
+info.style.top=line.getBoundingClientRect().bottom+scrollY-16+"px"}
+function hide(){info.classList.remove("open");btn.forEach(b=>b.classList.remove("on","rel"))}
+document.onclick=e=>{if(!info.contains(e.target)){pinned=-1;hide()}};
+document.onkeydown=e=>{if(e.key=="Escape"){pinned=-1;hide()}};
+const say=document.getElementById("say"),base=show;
+function speak(text){
+const m=text.match(FORM);
+let at=0;
+say.innerHTML=text.split(" ").map((w,n)=>{
+const h=m&&at>=m.index&&at<m.index+m[0].length;
+at+=w.length+1;
+return `<span class="${h?"h":""}" style="--n:${n}">${w}</span>`}).join("")}
+show=i=>{base(i);say.style.setProperty("--k",`var(--${rows[i>>2][2]})`);speak(T[i][5])};
+speak("Наведіть на крапку в часі");
+P.forEach(([i],n)=>btn[i].style.setProperty("--n",n));
+line.insertAdjacentHTML("beforeend",'<i id="flow"></i>');
+const clock=document.createElement("span");
+clock.id="clock";
+line.querySelector(".z.n").append(clock);
+function tick(){clock.textContent=new Date().toLocaleTimeString("uk-UA")}
+tick();
+setInterval(tick,1000);
+let wait;
+btn.forEach((b,i)=>{
+b.onpointerenter=e=>{
+if(e.pointerType!="mouse")return;
+clearTimeout(wait);
+wait=setTimeout(()=>show(i),140)};
+b.onpointerleave=e=>{
+if(e.pointerType!="mouse")return;
+clearTimeout(wait)}});
+const D=[
+["Завершена дія|I *visited* Lviv last year.","Низка подій|He *got up*, *ate* and *left*.","Колишня звичка|We *played* outside every day.","Did you went?","Did you go?"],
+["Непряма мова|She said she *would call*.","Обіцянка в минулому|I promised I *would help*.","Прогноз у минулому|We knew it *would rain*.","He said he will come.","He said he would come."],
+["Звичка|She *drinks* tea every morning.","Факт|Water *boils* at 100 °C.","Розклад|The train *leaves* at 6.","He don’t like it.","He doesn’t like it."],
+["Миттєве рішення|I*’ll open* the window.","Прогноз|It *will be* cold tomorrow.","Обіцянка|I *will* never *forget* you.","When I will come, I will call.","When I come, I will call."],
+["Процес у момент|At 8 I *was sleeping*.","Перерваний процес|I *was reading* when you called.","Дві паралельні дії|She *was cooking* while he *was working*.","I was read all day.","I was reading all day."],
+["Очікуваний процес|He said he *would be waiting*.","План у минулому|I knew I *would be working* then.","Припущення|She thought they *would be sleeping*.","She said she will be working.","She said she would be working."],
+["Дія зараз|Look! It *is snowing*.","Тимчасова ситуація|I *am living* with friends this month.","Домовленість|We *are meeting* at 7.","I am knowing the answer.","I know the answer."],
+["Процес у момент|At noon I *will be flying*.","Очікуваний хід подій|I *will be seeing* him anyway.","Ввічливе питання|*Will* you *be using* the car?","I will working tomorrow.","I will be working tomorrow."],
+["Раніше за минуле|The film *had started* before we came.","До строку в минулому|By 2020 she *had written* two books.","Непряма мова|He said he *had seen* it.","When I came, he already left.","When I came, he had already left."],
+["Очікуваний результат|She said she *would have finished* by noon.","Строк у минулому|I hoped I *would have saved* enough by May.","Припущення|He thought they *would have arrived* by then.","He said he will have done it.","He said he would have done it."],
+["Результат зараз|I *have lost* my key.","Життєвий досвід|*Have* you ever *been* to Rome?","Триває досі (стан)|We *have known* him for years.","I have seen him yesterday.","I saw him yesterday."],
+["Готово до строку|By June I *will have passed* the exams.","Стаж на момент|Next year they *will have been* married for 10 years.","Припущення|You *will have heard* the news.","I will have finish by 5.","I will have finished by 5."],
+["Тривалість до моменту|They *had been waiting* for an hour.","Причина в минулому|He was tired: he *had been running*.","Непряма мова|She said she *had been studying*.","I had been knowing her.","I had known her."],
+["Очікувана тривалість|He said by May he *would have been working* there a year.","Прогноз у минулому|I knew we *would have been driving* for hours.","Припущення|She thought he *would have been sleeping* long.","She said she will have been waiting.","She said she would have been waiting."],
+["Триває досі|I *have been learning* English for 5 years.","Видимий наслідок|You are red: *have* you *been running*?","Повторення останнім часом|He *has been calling* me all week.","I am waiting since morning.","I have been waiting since morning."],
+["Стаж на момент|In May I *will have been teaching* for 10 years.","Тривалість до події|When you come, I *will have been waiting* an hour.","Причина в майбутньому|He will be tired as he *will have been driving*.","By 6 I will have been work for 8 hours.","By 6 I will have been working for 8 hours."]];
+const world=document.createElement("div"),deep=document.createElement("div"),order=P.map(x=>x[0]);
+world.id="world";deep.id="deep";deep.setAttribute("role","dialog");
+world.append(document.querySelector("h1"),say,opts,line);
+document.body.prepend(world);
+document.body.append(deep);
+let cur=-1,busy=false;
+const mark=x=>x.replace(/\*([^*]+)\*/g,"<mark>$1</mark>");
+const fly=(el,k)=>el.animate(k,{duration:850,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"}).finished;
+const still=el=>el.getAnimations().forEach(a=>a.cancel());
+const far=[{transform:"none",opacity:1},{transform:"scale(14)",opacity:0}];
+const near=[{transform:"scale(.02)",opacity:0,borderRadius:"50%"},{opacity:1,offset:.5},{transform:"none",opacity:1,borderRadius:"0%"}];
+function aim(i){
+const r=btn[i].getBoundingClientRect(),w=world.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+world.style.transformOrigin=`${x-w.left}px ${y-w.top}px`;
+deep.style.transformOrigin=`${x}px ${y}px`}
+function fill(i){
+const t=T[i],d=D[i],n=order.indexOf(i),prev=order[(n+15)%16],next=order[(n+1)%16];
+deep.style.setProperty("--k",`var(--${rows[i>>2][2]})`);
+deep.innerHTML=`<div class="in"><nav><button data-i="${prev}">← ${T[prev][0]}</button><button data-i="-1">Уся лінія</button><button data-i="${next}">${T[next][0]} →</button></nav>
+<h2>${t[0]}</h2><p class="lead">${t[1]}</p>${draw(i,true)}
+<h3>Як будується</h3><div class="cols"><div>Ствердження<p>${t[2]}</p></div><div>Заперечення<p>${t[3]}</p></div><div>Питання<p>${t[4]}</p></div></div>
+<h3>Коли вживаємо</h3><div class="cols">${d.slice(0,3).map(u=>{const [a,b]=u.split("|");return `<div>${a}<p>${mark(b)}</p></div>`}).join("")}</div>
+<h3>Приклад і слова-підказки</h3><p class="lead">${t[5].replace(FORM,"<mark>$&</mark>")}<br>${t[6]}<br>${t[7]}</p>
+<h3>Типова помилка</h3><p class="lead"><span class="bad">${d[3]}</span><br><b>${d[4]}</b></p>
+<h3>Не переплутайте</h3><div class="cols">${t[8].map(x=>`<div><button data-i="${T.findIndex(y=>y[0]==x[1])}">${x[1]}</button><p>${x[2]}</p></div>`).join("")}</div></div>`;
+deep.querySelectorAll("[data-i]").forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.i)})}
+async function go(i){
+if(busy||i==cur)return;
+busy=true;pinned=-1;clearTimeout(wait);hide();
+if(cur>=0){
+world.style.visibility="visible";
+aim(cur);
+await Promise.all([fly(world,[far[1],far[0]]),fly(deep,[near[2],{opacity:1,offset:.5},near[0]])]);
+still(world);still(deep);deep.style.display="none"}
+cur=i;
+if(i>=0){
+aim(i);fill(i);deep.style.display="block";deep.scrollTop=0;
+await Promise.all([fly(world,far),fly(deep,near)]);
+still(world);still(deep);world.style.visibility="hidden";
+deep.querySelector('[data-i="-1"]').focus({preventScroll:true})}
+document.documentElement.style.overflow=i>=0?"hidden":"";
+busy=false}
+btn.forEach((b,i)=>{
+b.onclick=e=>{e.stopPropagation();go(i)};
+b.addEventListener("wheel",e=>{if(e.deltaY<0){e.preventDefault();go(i)}},{passive:false})});
+document.addEventListener("keydown",e=>{
+if(cur<0)return;
+const n=order.indexOf(cur);
+if(e.key=="Escape")go(-1);
+if(e.key=="ArrowRight")go(order[(n+1)%16]);
+if(e.key=="ArrowLeft")go(order[(n+15)%16])});
+</script>
+</body>
+</html>
